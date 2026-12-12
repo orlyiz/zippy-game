@@ -182,7 +182,18 @@ if(x>155&&x<1070&&y<8){lavaDamage++;if(lavaDamage>110&&lavaDamage%65===0){life=M
 camera=Math.max(0,Math.min(300,x-350));g.save();g.translate(-camera,0);g.fillStyle='#f24b17';g.fillRect(155,390,915,110);g.fillStyle='#a72517';g.fillRect(155,430,915,70);for(let a=170;a<1060;a+=75){g.fillStyle='#ffb235';g.fillRect(a,400+(a%4)*9,42,9);g.fillStyle='#ffe478';g.fillRect(a+8,402+(a%4)*9,15,4)}voxelGround(0,400,155,100,'#6c8466','#55505b');voxelGround(1070,400,280,100,'#6c8466','#55505b');
 for(let i=0;i<stones.length;i++){if(lavaStonesGone.includes(i))continue;const p=stones[i];g.fillStyle='#4a4b57';g.fillRect(p[0],p[1]+5,p[2],17);g.fillStyle=(i===next&&lavaClock>=510)?'#ffe45b':'#aab3bf';g.fillRect(p[0],p[1],p[2],10);g.fillStyle='#d9e0e5';g.fillRect(p[0]+8,p[1]+2,20,3)}
 g.strokeStyle='#55f5e8';g.lineWidth=12;g.beginPath();g.ellipse(1220,325,38,72,0,0,Math.PI*2);g.stroke();emoji(hero,x,398-y,44);g.restore();label('שלב 4: קפוץ על האבנים! כל 10 שניות אבן נעלמת לפי הסדר',500,60,20);label('⚠️ ביפ ביפ לפני היעלמות | פעולה ליד הפורטל לשלב 5',500,95,17);
-}else if(room==='stage5'){emoji('🎉',500,220,120);label('כל הכבוד אביב! הגעת לשלב חמש!',500,290,30);label('לחץ פעולה כדי להיכנס ליער של שלב שש 🌳',500,355,24)}
+}else if(room==='stage5'){
+ g.fillStyle='rgba(16,43,48,.45)';g.fillRect(0,0,1000,500);
+ voxelGround(0,405,1000,95,'#79b75c','#6a523d');
+ for(let i=0;i<7;i++)voxelTree(35+i*165,405,.7+(i%3)*.15);
+ g.fillStyle='#5a422f';g.fillRect(385,285,230,120);g.fillStyle='#d2a35c';g.fillRect(390,291,220,14);
+ for(let i=0;i<6;i++){g.fillStyle=i%2?'#e9bd70':'#b98543';g.fillRect(400+i*34,310,30,75)}
+ g.fillStyle='#365d42';g.fillRect(450,333,100,72);g.fillStyle='#c7f5a2';g.fillRect(460,345,80,9);
+ for(let i=0;i<9;i++){const xx=130+i*92;g.fillStyle='#ffe18a';g.fillRect(xx,355+(i%2)*12,8,8)}
+ emoji(hero,500,399,65);
+ label('כל הכבוד '+player+'! הגעת לשלב חמש!',500,110,34);
+ label('שער היער נפתח — לחץ פעולה כדי להמשיך לשלב שש 🌳',500,165,22);
+}
 else if(room==='stage6'){x=Math.max(40,Math.min(2490,x+moving*5));vy-=.8;y=Math.max(0,y+vy);if(y===0)vy=0;
 if(x>1750&&x<1900&&!forestBridge&&y<10){x=1660;life=Math.max(1,life-1);say('הגשר שבור! אסוף את כל החלקים ותקן אותו ❤️')}
 if(forestGuardCooldown>0)forestGuardCooldown--;for(const e of forestEnemies){if(Math.abs(x-e.x)<38&&y<50&&forestGuardCooldown===0){life--;forestGuardCooldown=90;say('החיה תקפה אותך! ❤️');if(life<=0){life=5;initForest();say('נגמרו הלבבות. מתחילים את היער מחדש!')}}}
