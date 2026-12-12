@@ -107,6 +107,21 @@ function pixelHero(t,a,b,s){
  g.restore();
 }
 function emoji(t,a,b,s=42){if(t==='🦁'||t==='🐢'||t==='🐌'){pixelHero(t,a,b,s);return}g.font=s+'px Arial';g.textAlign='center';g.fillText(t,a,b)}
+function voxelAlienBase(){
+ const sky=g.createLinearGradient(0,0,0,500);sky.addColorStop(0,'#111735');sky.addColorStop(1,'#503b78');g.fillStyle=sky;g.fillRect(0,0,1000,500);
+ for(let i=0;i<70;i++){const sx=(i*137+43)%1000,sy=(i*79+17)%340;g.fillStyle=i%4?'#c2d6f8':'#7ce4ed';g.fillRect(sx,sy,i%5===0?4:2,i%5===0?4:2)}
+ g.fillStyle='#c6b6f2';g.fillRect(750,45,105,105);g.fillStyle='#a99bd9';g.fillRect(775,65,22,18);g.fillRect(815,105,24,21);
+ g.fillStyle='#3d3b5e';g.fillRect(0,390,1000,110);for(let i=0;i<1000;i+=40){g.fillStyle=i%80?'#56506f':'#736585';g.fillRect(i,402,35,10);g.fillStyle='#272743';g.fillRect(i+12,440,20,12)}
+ // Giant modular space station with illuminated windows and landing pads.
+ g.fillStyle='#65728f';g.fillRect(300,185,410,205);g.fillStyle='#8b9ab6';g.fillRect(335,157,340,38);
+ g.fillStyle='#394563';g.fillRect(365,130,280,28);g.fillStyle='#9da9c6';g.fillRect(425,90,160,42);
+ for(let i=0;i<8;i++){g.fillStyle='#56eddf';g.fillRect(332+i*45,220,25,35);g.fillStyle='#a5fff4';g.fillRect(337+i*45,225,9,11)}
+ g.fillStyle='#202b49';g.fillRect(455,288,95,102);g.fillStyle='#6df8e7';g.fillRect(463,300,79,8);
+ for(const dx of [275,705]){g.fillStyle='#7587a8';g.fillRect(dx-18,260,36,130);g.fillStyle='#b7c8e0';g.fillRect(dx-26,250,52,15);g.fillStyle='#59ecdd';g.fillRect(dx-21,265,42,9)}
+ // Alien ship above the base.
+ g.fillStyle='#62dedb';g.fillRect(95,190,160,22);g.fillStyle='#c2f9ef';g.fillRect(125,165,100,28);g.fillStyle='#284c6b';g.fillRect(145,151,60,18);
+ for(let i=0;i<5;i++){g.fillStyle='#ffe8a2';g.fillRect(110+i*30,202,15,8)}
+}
 function voxelEnemy(cx,base){
  g.save();g.translate(cx,base);const p=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
  p(-14,-39,28,36,'#276a47');p(-11,-37,22,23,'#78b97c');p(-9,-31,6,5,'#1a2834');p(3,-31,6,5,'#1a2834');p(-3,-23,6,4,'#32543c');p(-12,-4,9,7,'#244e38');p(3,-4,9,7,'#244e38');p(-18,-24,5,18,'#4d9d5c');p(13,-24,5,18,'#4d9d5c');g.restore();
@@ -174,7 +189,7 @@ if(forestGuardCooldown>0)forestGuardCooldown--;for(const e of forestEnemies){if(
 for(const z of forestGuards){if(forestBridge&&Math.abs(x-z)<42&&y<50&&forestGuardCooldown===0){life--;forestGuardCooldown=90;say('השומר פגע בך! ❤️');if(life<=0){life=5;initForest();say('נגמרו הלבבות. מתחילים מחדש!')}}}
 camera=Math.max(0,Math.min(1550,x-330));g.save();g.translate(-camera,0);g.fillStyle='#183c35';g.fillRect(0,0,2600,500);for(let a=70;a<2600;a+=125){emoji('🌲',a,397,83);emoji('🌿',a+52,394,33)}g.fillStyle='#597744';g.fillRect(0,400,1750,100);g.fillRect(1900,400,700,100);g.fillStyle='#245e8c';g.fillRect(1750,410,150,90);if(forestBridge){g.fillStyle='#9a6637';g.fillRect(1750,385,150,20);for(let a=1760;a<1900;a+=35)emoji('🪵',a,400,29)}else{emoji('🌊',1820,448,58);emoji('🛠️',1700,375,48)}for(const e of forestEnemies)emoji(e.type==='lion'?'🦁':'🐅',e.x,395,53);if(forestBridge){for(let i=0;i<5;i++){g.fillStyle='#a9793f';g.fillRect(2010+i*42,380-i*25,55,13)}for(const z of forestGuards)emoji('🛡️',z,375,48);if(forestGuards.length===0&&!forestKey)emoji('🗝️',2270,260,55)}if(forestKey){g.strokeStyle='#49e9f2';g.lineWidth=12;g.beginPath();g.ellipse(2440,325,40,70,0,0,Math.PI*2);g.stroke()}emoji(hero,x,398-y,45);g.restore();label('שלב 6: היער הגדול | חלקי גשר '+bridgeParts+'/'+forestTotal(),500,55,23);label('תקוף חיות, תקן את הגשר בפעולה, נצח שומרים והשג מפתח',500,88,18)}
 else if(room==='stage7'){soccerTick();soccerDraw()}
-else if(room==='stage8'){emoji('🌈',500,220,115);label('שלב שמונה! ההרפתקה הבאה עוד תיבנה',500,320,29)}
+else if(room==='stage8'){voxelAlienBase();emoji(hero,500,391,65);label('שלב 8 — הבסיס הסודי של החייזרים 👽',500,45,30);label('הבסיס נחשף! המשימות של השלב הבא עדיין בפיתוח',500,460,20)}
 else if(room==='house'){x=Math.max(100,Math.min(850,x+moving*5));g.fillStyle='#70505d';g.fillRect(0,400,1000,100);emoji('🛏️',200,395,85);emoji('📦',350,392,75);emoji('📚',720,380,85);emoji('🔘',760,300,40);emoji('🚪',120,390,75);label('פנים הבית — פעולה ליד הספרים לפתיחת המחבוא',500,110);label('פעולה ליד הדלת ליציאה',160,260,17);emoji(hero,x,400,45)}
 else if(room==='secret'){emoji('💎',280,350,90);emoji('🛡️',450,350,85);emoji('🗝️',640,350,90);label('המחבוא הסודי! מצאת מפתח צבעוני',500,140);label('לחץ פעולה כדי לחזור לבית',500,205);emoji(hero,500,410,50)}
 else{emoji('🎉',500,240,110);label('כל הכבוד '+player+'! סיימת את השלב הראשון!',500,130,30);label('הוורדן מחכה בהמשך. המלך רק בסוף המשחק!',500,310);label('לחץ פעולה כדי לעבור לשלב השני',500,365,22)}
