@@ -8,12 +8,13 @@ let hero='🦁',player='אביב',room='cave',x=80,y=0,vy=0,moving=0,score=0,lif
 
 // כלי בדיקה מקומי ליוצר המשחק. אינו מערכת הרשאות מאובטחת בשרת.
 let ownerTaps=0,ownerUnlocked=false;
-function ownerTap(){ownerTaps++;const hint=document.getElementById('secretHint');if(ownerTaps<6){if(hint)hint.textContent='לחיצות על הכותרת: '+ownerTaps+'/6';return}ownerTaps=0;if(hint)hint.textContent='הקוד הסודי נפתח!';
- const saved=localStorage.getItem('zippy-owner-pin-v1');
- if(!saved){const pin=prompt('מה הקוד הסודי של יוצר המשחק?');if(pin!=='226226'){alert('הקוד לא נכון');return}localStorage.setItem('zippy-owner-pin-v1','226226');ownerUnlocked=true}
- else{const pin=prompt('מה הקוד הסודי של יוצר המשחק?');if(pin!=='226226'&&pin!==saved){alert('הקוד לא נכון');return}ownerUnlocked=true}
- showOwnerPanel();
+function ownerTap(){ownerTaps++;const hint=document.getElementById('secretHint');if(ownerTaps<6){if(hint)hint.textContent='לחיצות על הכותרת: '+ownerTaps+'/6';return}ownerTaps=0;if(hint)hint.textContent='הכנס את הקוד הסודי כאן:';openSecretCode();}
+function openSecretCode(){
+ let panel=document.getElementById('secretCodeDialog');
+ if(!panel){panel=document.createElement('div');panel.id='secretCodeDialog';panel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;';panel.innerHTML='<div style="background:#18335a;color:white;padding:24px;border-radius:18px;text-align:center;max-width:360px;width:100%;box-shadow:0 8px 40px #000"><h2>🔐 הקוד הסודי</h2><input id="secretCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="הכנס קוד" style="font-size:26px;width:90%;padding:10px;text-align:center;color:black;background:white"><p id="secretCodeError" style="color:#ffaaaa"></p><button type="button" id="secretCodeSubmit">פתח שלבים</button><button type="button" id="secretCodeCancel">סגור</button></div>';document.body.appendChild(panel);document.getElementById('secretCodeSubmit').onclick=submitSecretCode;document.getElementById('secretCodeCancel').onclick=()=>panel.style.display='none';document.getElementById('secretCodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitSecretCode()});}
+ panel.style.display='flex';document.getElementById('secretCodeInput').value='';document.getElementById('secretCodeError').textContent='';document.getElementById('secretCodeInput').focus();
 }
+function submitSecretCode(){const pin=document.getElementById('secretCodeInput').value.trim();if(pin!=='226226'){document.getElementById('secretCodeError').textContent='הקוד לא נכון, נסה שוב';return}try{localStorage.setItem('zippy-owner-pin-v1','226226')}catch(e){}ownerUnlocked=true;document.getElementById('secretCodeDialog').style.display='none';showOwnerPanel();}
 function showOwnerPanel(){if(!ownerUnlocked)return;document.getElementById('ownerPanel').classList.remove('hide');const root=document.getElementById('ownerStages');root.replaceChildren();for(let i=1;i<=9;i++){const b=document.createElement('button');b.textContent='שלב '+i;b.onclick=()=>ownerGo(i);root.appendChild(b)}}
 function lockOwner(){ownerUnlocked=false;document.getElementById('ownerPanel').classList.add('hide')}
 function ownerGo(level){if(!ownerUnlocked)return;
