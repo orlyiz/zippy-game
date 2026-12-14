@@ -15,7 +15,7 @@ function openSecretCode(){
  panel.style.display='flex';document.getElementById('secretCodeInput').value='';document.getElementById('secretCodeError').textContent='';document.getElementById('secretCodeInput').focus();
 }
 function submitSecretCode(){const pin=document.getElementById('secretCodeInput').value.trim();if(pin!=='226226'){document.getElementById('secretCodeError').textContent='הקוד לא נכון, נסה שוב';return}try{localStorage.setItem('zippy-owner-pin-v1','226226')}catch(e){}ownerUnlocked=true;document.getElementById('secretCodeDialog').style.display='none';showOwnerPanel();}
-function showOwnerPanel(){if(!ownerUnlocked)return;document.getElementById('ownerPanel').classList.remove('hide');const root=document.getElementById('ownerStages');root.replaceChildren();for(let i=1;i<=9;i++){const b=document.createElement('button');b.textContent='שלב '+i;b.onclick=()=>ownerGo(i);root.appendChild(b)}}
+function showOwnerPanel(){if(!ownerUnlocked)return;document.getElementById('ownerPanel').classList.remove('hide');const root=document.getElementById('ownerStages');root.replaceChildren();for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent='שלב '+i;b.onclick=()=>ownerGo(i);root.appendChild(b)}}
 function lockOwner(){ownerUnlocked=false;document.getElementById('ownerPanel').classList.add('hide')}
 function ownerGo(level){if(!ownerUnlocked)return;
  // לא מוחקים את ההתקדמות הקיימת; השמירה מתעדכנת רק כשמתחילים לשחק בשלב שנבחר.
@@ -25,7 +25,7 @@ function ownerGo(level){if(!ownerUnlocked)return;
  if(level===3){room='stage3';x=80;stage3Broken=[];stage3Attempt++}
  if(level===4){room='stage4';x=80;lavaClock=0;lavaStonesGone=[];lavaWarning=-1}
  if(level===5){room='stage5';x=80}
- if(level===6)initForest();if(level===7)initSoccer();if(level===8)initAlienFortress();if(level===9)initSpacePalace();
+ if(level===6)initForest();if(level===7)initSoccer();if(level===8)initAlienFortress();if(level===9)initSpacePalace();if(level===10){window.location.href='stage10.html';return}
  y=0;vy=0;moving=0;life=5;
  document.getElementById('menu').classList.add('hide');document.getElementById('play').classList.remove('hide');document.getElementById('ownerPanel').classList.add('hide');
  say('מצב יוצר: קפצת לשלב '+level+'! 🎮');saveGame();render();
